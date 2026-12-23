@@ -4,7 +4,7 @@
 > It is **not** published to npm; install it straight from this repository:
 >
 > ```sh
-> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory-fork#v1.13.0-fork.1
+> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory-fork#v1.13.0-fork.2
 > ```
 >
 > What this fork changes (details in [FORK.md](FORK.md) and [SLIM.md](SLIM.md)):
