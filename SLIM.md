@@ -1,6 +1,6 @@
 # 功能盘点与瘦身清单
 
-对象：`F:\moon\AI测试\dsh-auto-memory-fork`（1.13.0-fork.1）
+对象：本仓库（1.14.0）
 口径：以「单人 + DSH 桌面端 + 主动记忆」为准，不追求上游的全能场景。
 
 ---
@@ -23,7 +23,7 @@
 
 | 功能 | 理由 |
 |---|---|
-| 主动记忆通道（turn-stopping 判定 → 询问/静默写） | 本 fork 的核心 |
+| 主动记忆通道（turn-stopping 判定 → 询问/静默写） | 本插件的核心 |
 | `memory_write/read/list/search/delete` 五工具 | 模型与面板都靠它 |
 | 索引注入段（order 4000、会话快照） | 记忆真正"被看到"的唯一通道 |
 | 设置页（预算 / 门槛 / 淘汰 / 主动记忆 / 导出） | 已按你的需求重做 |
@@ -99,7 +99,7 @@
 ## 五、验证方式
 
 ```powershell
-cd "F:\moon\AI测试\dsh-auto-memory-fork"
+cd <repo>
 node test\proactive.spec.mjs      # 9 passed
 node test\settings.spec.mjs       # 7 passed
 node --check lib\index.js         # OK

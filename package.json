@@ -1,7 +1,7 @@
 {
   "name": "dsh-auto-memory",
-  "version": "1.13.0-fork.3",
-  "description": "Auditable memory for DeepSeek Harness with trust states, verbatim evidence, and measured recall. Plain Markdown, zero servers, zero embeddings. (fork: proactive memory + per-turn consolidation + memory export)",
+  "version": "1.14.0",
+  "description": "Auditable memory for DeepSeek Harness with trust states, verbatim evidence, and measured recall. Plain Markdown, zero servers, zero embeddings.",
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
@@ -68,11 +68,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caprimoon/dsh-auto-memory-fork.git"
+    "url": "git+https://github.com/caprimoon/dsh-auto-memory.git"
   },
-  "author": "caprimoon (fork of AskTheWay/dsh-auto-memory)",
-  "homepage": "https://github.com/caprimoon/dsh-auto-memory-fork#readme",
+  "author": "caprimoon",
+  "homepage": "https://github.com/caprimoon/dsh-auto-memory#readme",
   "bugs": {
-    "url": "https://github.com/caprimoon/dsh-auto-memory-fork/issues"
+    "url": "https://github.com/caprimoon/dsh-auto-memory/issues"
   }
 }

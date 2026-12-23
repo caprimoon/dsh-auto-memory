@@ -1,17 +1,18 @@
-> **Fork notice — [caprimoon/dsh-auto-memory-fork](https://github.com/caprimoon/dsh-auto-memory-fork)**
+> **This build — [caprimoon/dsh-auto-memory](https://github.com/caprimoon/dsh-auto-memory)**
 >
-> This is a personal fork of [AskTheWay/dsh-auto-memory](https://github.com/AskTheWay/dsh-auto-memory) (MIT, see LICENSE).
-> It is **not** published to npm; install it straight from this repository:
+> A standalone build of the dsh-auto-memory memory plugin for DeepSeek Harness, based on the original
+> [AskTheWay/dsh-auto-memory](https://github.com/AskTheWay/dsh-auto-memory) (MIT, see LICENSE).
+> Install it straight from this repository:
 >
 > ```sh
-> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory-fork#v1.13.0-fork.3
+> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory#v1.14.0
 > ```
 >
-> What this fork changes (details in [FORK.md](FORK.md) and [SLIM.md](SLIM.md)):
+> What this build changes (details in [CHANGES.md](CHANGES.md) and [SLIM.md](SLIM.md)):
 >
 > - **Proactive memory**: after each turn a judge model decides whether anything is worth keeping, then either writes
->   silently, asks you first, or skips. It runs on `agent/turn-stopping` and never passes a `sessionId`, so a session
->   teardown cannot cancel it. The judge can use the session's own model or a cheaper one.
+>   silently, asks you first (the card shows the title, type, confidence, reason and body preview), or skips. It runs
+>   on `agent/turn-stopping` and never passes a `sessionId`, so a session teardown cannot cancel it.
 > - **Rebuilt session-end consolidation** on the same channel; the old `agent/disposed` sweep is skipped.
 > - **Memory export** in Settings → Markdown bundle or JSON backup of everything under `~/.dsh/memory`.
 > - **Editable proactive settings** in the panel (mode, interval, output cap, confidence, provider/model pickers).

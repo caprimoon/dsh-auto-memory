@@ -1,6 +1,6 @@
-# 本地二开说明（基于 dsh-auto-memory 1.13.0）
+# 版本说明（基于 dsh-auto-memory 1.13.0 的独立构建）
 
-> 包名保持 `dsh-auto-memory`（插件 ID `auto-memory` 不变），版本 `1.13.0-fork.1`。
+> 包名保持 `dsh-auto-memory`（插件 ID `auto-memory` 不变），当前版本 `1.14.0`。
 > 这样它仍然是**同一个插件**，面板、注入段、工具名都不变，只是多了下面三处改动。
 
 ## 改了什么
@@ -92,7 +92,7 @@ client 在 `MemorySettings` 里加两个按钮 + 下载逻辑（Blob + `<a downl
 ## 测试
 
 ```powershell
-cd "F:\moon\AI测试\dsh-auto-memory-fork"
+cd <repo>
 node test\proactive.spec.mjs
 ```
 
@@ -100,9 +100,9 @@ node test\proactive.spec.mjs
 
 ## 与上游的关系
 
-- **安装形态**：`dsh plugin --profile desktop add file:F:\moon\AI测试\dsh-auto-memory-fork`
-  → profile `dependencies` 里变成 `"dsh-auto-memory": "file:F:/moon/AI测试/dsh-auto-memory-fork"`，
-  已装版本 `1.13.0-fork.1`（2026-12-22 完成替换，重启桌面端后生效）。
+- **安装形态**：`dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory#v1.14.0`
+  → profile `dependencies` 里变成 `"dsh-auto-memory": "github:caprimoon/dsh-auto-memory#v1.14.0"`，
+  当前版本 `1.14.0`（从 GitHub tag 安装，重启桌面端后生效）。
   > 不要用 `link:` 安装：pnpm 会警告 linked 依赖无法解析 peerDependencies。
 - 上游 npm 更新时：把新版 `lib/index.js`、`lib/client.js` 取来，按本文件的三个锚点重新打补丁
   （`.probe/patch-index.mjs`、`.probe/patch-client.mjs` 是本次用的可重放脚本，锚点不匹配会直接抛错）。
