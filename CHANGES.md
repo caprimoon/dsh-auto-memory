@@ -122,3 +122,17 @@ dsh plugin --profile desktop add dsh-auto-memory@1.13.0
 3. 写入是 `candidate` 状态 —— 与上游一致，需要你在面板点「验证」才会变成 `verified` 并出现在
    AGENTS.md 导出里。
 4. 本会话写入的记忆仍然要**下个会话**才进注入索引（1.9+ 的会话快照语义，未改动）。
+
+## 1.15.0（2026-12-23）：判定收紧，不再为代码细节打扰你
+
+反馈：像 `dhzc-device-web: keep UNIT_ID as '10000'` 这种项目内实现细节也会弹卡片。
+
+两处改动：
+
+1. **判定 prompt 重写**：加入 "Durability test" —— 想象一个没有本次对话记忆的新会话，
+   如果读代码 / git log / AGENTS.md 就能知道答案，就 `remember=false`。
+   明确列出不记清单：常量与配置取值、文件/函数/模块路径、diff 与迁移步骤、bug 症状与一次性调试结论。
+   并规定这类内容的置信度必须给到 0.3 以下。
+2. **代码细节兜底 `looksLikeCodeDetail()`**：命中两个以上信号（全大写常量或 camelCase 标识符、`key = value`、
+   路径/扩展名）即跳过；只有一个信号时，置信度低于 0.7 也跳过。命中的候选既不会静默写入，也不会弹卡片，
+   审计里记 `outcome: "code-detail"`。用户明确写成长久规则的句子（以后/始终/一律/from now on/always…）不受此限。

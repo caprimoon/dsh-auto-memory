@@ -1,6 +1,6 @@
 // 纯函数冒烟测试：node test/proactive.spec.mjs
 import assert from 'node:assert/strict';
-import { proactiveDecision, proactiveName, proactiveParse } from '../lib/proactive.js';
+import { looksLikeCodeDetail, proactiveDecision, proactiveName, proactiveParse } from '../lib/proactive.js';
 
 let passed = 0;
 const check = (label, fn) => {
@@ -52,6 +52,27 @@ check('JSON 解析容错（代码块/前后废话）', () => {
 check('name 归一化', () => {
   assert.equal(proactiveName('Weekly Report / HR 系统'), 'weekly-report-hr');
   assert.equal(proactiveName('---'), '');
+});
+
+check('代码细节：常量 + 路径 → 拦下', () => {
+  assert.equal(
+    looksLikeCodeDetail("dhzc-device-web: keep UNIT_ID as '10000', login path /hope/login/oauth2/token", 0.6),
+    true,
+  );
+});
+
+check('代码细节：只有路径且低置信 → 拦下', () => {
+  assert.equal(looksLikeCodeDetail('登录流程改到 /hope/login/oauth2/token', 0.5), true);
+});
+
+check('长久规则不拦', () => {
+  assert.equal(looksLikeCodeDetail('以后日报都按周一到周五算工作日', 0.95), false);
+  assert.equal(looksLikeCodeDetail('from now on always use pnpm', 0.9), false);
+});
+
+check('普通偏好不拦', () => {
+  assert.equal(looksLikeCodeDetail('用户偏好中文回答', 0.9), false);
+  assert.equal(looksLikeCodeDetail('', 0.9), false);
 });
 
 console.log(`\n${passed} checks passed`);

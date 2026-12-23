@@ -5,7 +5,7 @@
 > Install it straight from this repository:
 >
 > ```sh
-> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory#v1.14.0
+> dsh plugin --profile desktop add github:caprimoon/dsh-auto-memory#v1.15.0
 > ```
 >
 > What this build changes (details in [CHANGES.md](CHANGES.md) and [SLIM.md](SLIM.md)):
